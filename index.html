@@ -512,6 +512,7 @@ const API = "https://script.google.com/macros/s/AKfycbx7JhA9vvDIjwdbJaE_1TSlTTYp
 const WD = ["日","一","二","三","四","五","六"];
 /* 版本更新紀錄：新版本加在最上面 */
 const VERSIONS = [
+  { v:"3.23", d:"2026-11-19", items:[ "A 後面加註文字（例如「A獎學金」）也判斷為休假" ]},
   { v:"3.22", d:"2026-10-10", items:[ "月曆加上星期網格：每一直排配色對應上方星期，週六藍、週日紅" ]},
   { v:"3.21", d:"2026-10-10", items:[ "月曆改成週一開始（一～日）", "日期格內不再重複顯示星期" ]},
   { v:"3.20", d:"2026-10-10", items:[ "月曆上有人調班的日子左上角顯示粉紅點", "當日班表中被調過班的人，名字旁標「已調」" ]},
@@ -598,7 +599,7 @@ function current(){                         // base cells + swaps replayed in ti
   return { m, cells, touched };
 }
 const isLocked = d => (S.locks||[]).some(l=>l.month===S.mk && String(l.day)===String(d));
-const OFF_RE = /本\s*\d|本休|國\s*\d|國補|國休|^國$|喪|補休|加補|特休|^A$|^休$/;
+const OFF_RE = /本\s*\d|本休|國\s*\d|國補|國休|^國$|喪|補休|加補|特休|^A(?![A-Za-z0-9])|^休$/;
 function info(p, raw){
   const v = (raw||"").trim();
   const fd = /FD/i.test(v);
