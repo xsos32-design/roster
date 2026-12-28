@@ -512,6 +512,7 @@ const API = "https://script.google.com/macros/s/AKfycbx7JhA9vvDIjwdbJaE_1TSlTTYp
 const WD = ["日","一","二","三","四","五","六"];
 /* 版本更新紀錄：新版本加在最上面 */
 const VERSIONS = [
+  { v:"3.25", d:"2026-12-28", items:[ "一打開就是這個月的今天，不再停在上次看的月份" ]},
   { v:"3.24", d:"2026-12-26", items:[ "新增 116年1月班表", "2027/1/1 開國紀念日標成國定假日", "班別中間有空格（例如「L 4」）也能正確判斷" ]},
   { v:"3.23", d:"2026-11-19", items:[ "A 後面加註文字（例如「A獎學金」）也判斷為休假" ]},
   { v:"3.22", d:"2026-10-10", items:[ "月曆加上星期網格：每一直排配色對應上方星期，週六藍、週日紅" ]},
@@ -905,7 +906,7 @@ async function load(){
   if(!S.mk || !S.months[S.mk]){
     const saved = ls.get("roster_month");
     const now = new Date(); const nowKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
-    const pick = S.months[saved] ? saved : (S.months[nowKey] ? nowKey : keys[keys.length-1]);
+    const pick = S.months[nowKey] ? nowKey : (S.months[saved] ? saved : keys[keys.length-1]); /* 12/28：一打開就是這個月的今天 */
     sel.value = pick; setMonth(pick);
   } else {
     const before = JSON.stringify(S.swaps);
