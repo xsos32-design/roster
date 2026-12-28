@@ -400,6 +400,8 @@ html.cyber .tabbar button.on svg{filter:drop-shadow(0 0 6px rgba(34,230,255,.7))
 .wrap{padding-bottom:84px}
 .swipehint{text-align:center;font-size:11px;color:var(--off);margin:2px 0 4px}
 @media (min-width:861px){.tabbar{display:none}.wrap{padding-bottom:40px}.swipehint{display:none}}
+/* 頂端留出 iPhone 狀態列 */
+.wrap{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 
 .pl .chg{font-size:10px;font-weight:900;line-height:1.5;padding:0 4px;border-radius:3px;background:#FF2BD6;color:#16001C;flex:none}
 html:not(.cyber) .pl .chg{background:var(--bad);color:#fff}
@@ -425,6 +427,7 @@ html:not(.cyber) .dow .sun,html:not(.cyber) .grid .day:nth-child(7n):not(.today)
 <body>
 
 <div class="wrap" id="app">
+  <a href="/tonight/" class="tnb" aria-label="回到今晚" style="display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;color:inherit;padding:0 14px 0 2px;margin:-10px 0 -12px;align-self:flex-start">‹ 今晚</a>
   <div class="hero">
     <div class="txt">
       <div class="k"><small>TAOYUAN AIRPORT · 幹部班表</small><b>營業三部</b><span class="sub">一期・二期　出境／入境</span></div>
